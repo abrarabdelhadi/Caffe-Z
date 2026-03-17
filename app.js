@@ -1,19 +1,14 @@
-function startOrder(){
-    let name = prompt("Enter your name");
-    let gender = askGender();
-    let drinkType = prompt("Hot or Cold drink?");
-    let drinkName = prompt("Enter drink name");
+document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
 
-    let title = (gender === "male") ? "Mr" : "Mrs";
+    let name = document.getElementById("username").value;
+    let age = document.getElementById("age").value;
+    let gender = document.getElementById("gender").value;
+    let orderType = document.getElementById("orderType").value;
 
-    alert(
-    "☕ Order Receipt\n\n" +
-    "Welcome: " + title + " " + name + "\n\n" +
-    "Drink Type: " + drinkType + "\n" +
-    "Drink Name: " + drinkName
-    );
+    let drink = document.querySelector('input[name="drink"]:checked').value;
 
-    // DOM
+    // DOM OUTPUT
     const userDiv = document.getElementById("userOrder");
     userDiv.innerHTML = "";
 
@@ -27,9 +22,10 @@ function startOrder(){
 
     const data = [
         "Name: " + name,
+        "Age: " + age,
         "Gender: " + gender,
-        "Drink Type: " + drinkType,
-        "Drink Name: " + drinkName
+        "Order Type: " + orderType,
+        "Drink: " + drink
     ];
 
     data.forEach(item => {
@@ -42,41 +38,5 @@ function startOrder(){
     userDiv.appendChild(div);
 
     document.getElementById("intro").textContent =
-    "We provide the best coffee and drinks for our valued customers. Enjoy your stay!";
-}
-
-function askGender(){
-    let gender = prompt("Enter your gender (male / female)");
-    while(gender !== "male" && gender !== "female"){
-        gender = prompt("Please enter a correct gender");
-    }
-    return gender;
-}
-
-/* Q1 */
-const fruits = ["apple", "banana", "orange", "strawberry", "grape"];
-const fruitsList = document.getElementById("fruitsList");
-
-fruits.forEach(fruit => {
-    const li = document.createElement("li");
-
-    const img = document.createElement("img");
-    img.src = `img/${fruit}.jpg`;
-
-    const span = document.createElement("span");
-    span.textContent = fruit;
-
-    li.appendChild(img);
-    li.appendChild(span);
-    fruitsList.appendChild(li);
+    "Thanks for your order ❤️";
 });
-
-/* Q2 */
-function findIndex(arr, num){
-    for(let i = 0; i < arr.length; i++){
-        if(arr[i] === num){
-            return i;
-        }
-    }
-    return -1;
-}
