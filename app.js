@@ -1,53 +1,82 @@
 function startOrder(){
+    let name = prompt("Enter your name");
+    let gender = askGender();
+    let drinkType = prompt("Hot or Cold drink?");
+    let drinkName = prompt("Enter drink name");
 
-let name = prompt("Enter your name");
+    let title = (gender === "male") ? "Mr" : "Mrs";
 
-// call the function
-let gender = askGender();
+    alert(
+    "☕ Order Receipt\n\n" +
+    "Welcome: " + title + " " + name + "\n\n" +
+    "Drink Type: " + drinkType + "\n" +
+    "Drink Name: " + drinkName
+    );
 
-let drinkType = prompt("Hot or Cold drink?");
+    // DOM
+    const userDiv = document.getElementById("userOrder");
+    userDiv.innerHTML = "";
 
-let drinkName = prompt("Enter drink name");
+    const div = document.createElement("div");
 
-// save answers in array
-let order = [name, gender, drinkType, drinkName];
+    const p = document.createElement("p");
+    p.textContent = "Your Order Details:";
+    div.appendChild(p);
 
-// for loop to print array
-for(let i = 0; i < order.length; i++){
-console.log(order[i]);
+    const ol = document.createElement("ol");
+
+    const data = [
+        "Name: " + name,
+        "Gender: " + gender,
+        "Drink Type: " + drinkType,
+        "Drink Name: " + drinkName
+    ];
+
+    data.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ol.appendChild(li);
+    });
+
+    div.appendChild(ol);
+    userDiv.appendChild(div);
+
+    document.getElementById("intro").textContent =
+    "We provide the best coffee and drinks for our valued customers. Enjoy your stay!";
 }
 
-let title = "";
-
-if(gender === "male"){
-title = "Mr";
-}
-else{
-title = "Mrs";
-}
-
-let receipt =
-"☕ Order Receipt\n\n" +
-"Welcome: " + title + " " + name + "\n\n" +
-"Status: Preparing your order...\n\n" +
-"Drink Type: " + drinkType + "\n" +
-"Drink Name: " + drinkName + "\n\n" +
-"Thank you ❤️";
-
-alert(receipt);
-
-}
-
-
-// function for gender question
 function askGender(){
-
-let gender = prompt("Enter your gender (male / female)");
-
-while(gender !== "male" && gender !== "female"){
-gender = prompt("Please enter a correct gender (male / female)");
+    let gender = prompt("Enter your gender (male / female)");
+    while(gender !== "male" && gender !== "female"){
+        gender = prompt("Please enter a correct gender");
+    }
+    return gender;
 }
 
-return gender;
+/* Q1 */
+const fruits = ["apple", "banana", "orange", "strawberry", "grape"];
+const fruitsList = document.getElementById("fruitsList");
 
+fruits.forEach(fruit => {
+    const li = document.createElement("li");
+
+    const img = document.createElement("img");
+    img.src = `img/${fruit}.jpg`;
+
+    const span = document.createElement("span");
+    span.textContent = fruit;
+
+    li.appendChild(img);
+    li.appendChild(span);
+    fruitsList.appendChild(li);
+});
+
+/* Q2 */
+function findIndex(arr, num){
+    for(let i = 0; i < arr.length; i++){
+        if(arr[i] === num){
+            return i;
+        }
+    }
+    return -1;
 }
