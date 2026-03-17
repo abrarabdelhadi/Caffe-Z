@@ -13,25 +13,42 @@
 <img src="img/s4.jpg" class="logo">
 
 <div class="card">
-  <h1>Coffee Shop ☕ Rawan updates</h1>
+  <h1>Coffee Shop ☕</h1>
   <p>Order your favorite drink</p>
-  <button onclick="startOrder()">Start Order</button>
+
+  <!-- FORM -->
+  <form id="orderForm">
+
+    <input type="text" id="username" placeholder="Your name" required>
+
+    <input type="number" id="age" placeholder="Your age" required>
+
+    <select id="gender" required>
+      <option value="">Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <input type="text" id="orderType" placeholder="Order type" required>
+
+    <div class="radio-group">
+      <label><input type="radio" name="drink" value="hot" required> Hot</label>
+      <label><input type="radio" name="drink" value="cold"> Cold</label>
+    </div>
+
+    <button type="submit">Submit</button>
+
+  </form>
 </div>
 
-<!-- Hero Section -->
+<!-- Hero -->
 <div id="hero">
   <h2>Welcome to our Coffee Shop</h2>
   <p id="intro"></p>
 </div>
 
-<!-- User Order Display -->
+<!-- Output -->
 <div id="userOrder"></div>
-
-<!-- Fruits List -->
-<div id="fruitsSection">
-  <h2>Fruits</h2>
-  <ul id="fruitsList"></ul>
-</div>
 
 <script src="app.js"></script>
 </body>
